@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premio Decor - Realtors & Construction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-black-velvet: #121212;
+            --color-gold-main: #B8860B;
+            --color-gold-main-rgb: 184,134,11; /* Added for rgba box-shadow */
+            --color-gold-accent: #FFD700;
+            --color-gold-accent-rgb: 255,215,0; /* Added for rgba box-shadow */
+            --color-gold-neon: #FFFACD;
+            --color-velvet-red: #800000;
+            --color-velvet-red-accent: #DC143C;
+            --color-text-light: #F5F5F5;
+            --color-text-dark: #333333;
+            --font-heading-casino: 'Cinzel Decorative', 'Montserrat', cursive;
+            --font-body-elegant: 'Playfair Display', serif;
+        }
+
+        body {
+            font-family: var(--font-body-elegant);
+            background-color: var(--color-black-velvet);
+            color: var(--color-text-light);
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            line-height: 1.65;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-casino {
+            font-family: var(--font-heading-casino);
+            line-height: 1.3;
+            color: var(--color-gold-accent);
+        }
+        h1 { @apply text-4xl sm:text-5xl md:text-6xl; }
+        h2 { @apply text-3xl sm:text-4xl; }
+        h3 { @apply text-xl sm:text-2xl; }
+        h4 { @apply text-lg sm:text-xl; }
+
+
+        .felt-background {
+            background-image: url('https://www.transparenttextures.com/patterns/felt.png'), linear-gradient(to bottom, var(--color-black-velvet) 0%, #1a1a1a 50%, var(--color-black-velvet) 100%);
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: repeat;
+            background-size: auto, cover;
+        }
+
+        .neon-glow-gold {
+            text-shadow:
+                0px 1px 1px rgba(0,0,0,0.85),
+                0px 0px 3px rgba(0,0,0,0.6),
+                0 0 4px var(--color-gold-neon),
+                0 0 8px var(--color-gold-neon),
+                0 0 12px var(--color-gold-accent),
+                0 0 18px var(--color-gold-main);
+        }
+        .neon-glow-red {
+             text-shadow: 0 0 4px var(--color-velvet-red-accent),
+                         0 0 8px var(--color-velvet-red-accent),
+                         0 0 12px var(--color-velvet-red),
+                         0 0 16px var(--color-velvet-red);
+        }
+        .button-neon-glow {
+            box-shadow: 0 0 5px var(--color-gold-neon),
+                        0 0 10px var(--color-gold-neon),
+                        0 0 15px var(--color-gold-main),
+                        inset 0 0 5px rgba(255,250,205,0.5);
+        }
+
+        .hero-title-custom {
+            text-shadow:
+                0px 1px 2px rgba(0,0,0,0.9),
+                0px 0px 5px rgba(0,0,0,0.5),
+                0 0 7px var(--color-gold-neon),
+                0 0 14px var(--color-gold-neon),
+                0 0 20px var(--color-gold-accent),
+                0 0 30px var(--color-gold-main),
+                0 0 40px var(--color-gold-main);
+        }
+
+        .hero-subheadline-custom {
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
+        }
+
+
+        #main-header-v2 {
+            background-color: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(18px);
+            border-bottom: 2px solid var(--color-gold-main);
+            position: sticky; top: 0; z-index: 1000;
+            padding: 0.5rem 0;
+            transition: padding 0.3s ease-in-out, background-color 0.3s ease-in-out;
+        }
+        #main-header-v2.header-scrolled {
+            padding: 0.25rem 0;
+            background-color: rgba(5, 5, 5, 0.97);
+        }
+        #main-header-v2 .logo-link { display: flex; align-items: center; transition: transform 0.3s ease; }
+        #main-header-v2 .logo-link:hover { transform: scale(1.03); }
+        #main-header-v2 .logo-icon {
+            font-size: 1.4rem;
+            color: var(--color-gold-accent); margin-right: 0.4rem;
+            filter: drop-shadow(0 0 5px var(--color-gold-neon));
+        }
+        #main-header-v2 .logo-text {
+            font-family: var(--font-heading-casino);
+            font-size: 1.4rem;
+            color: var(--color-gold-main);
+            text-shadow: 1px 1px 0 #000, 0 0 10px var(--color-gold-neon);
+        }
+        #main-header-v2 .logo-image-style {
+            height: 2.5rem;
+            width: auto;
+            transition: height 0.3s ease;
+        }
+        @media (min-width: 768px) {
+            #main-header-v2 .logo-image-style {
+                height: 3rem;
+            }
+        }
+
+
+        #desktop-nav .nav-link {
+            font-family: var(--font-heading-casino); color: var(--color-gold-accent);
+            padding: 0.5rem 0.6rem;
+            margin: 0 0.1rem;
+            border-radius: 5px; font-size: 0.7rem;
+            text-transform: uppercase; letter-spacing: 0.75px;
+            transition: all 0.3s ease; border-bottom: 2px solid transparent;
+        }
+        #desktop-nav .nav-link:hover, #desktop-nav .nav-link.active {
+            color: var(--color-gold-neon);
+            border-bottom-color: var(--color-gold-main);
+            background-color: rgba(255, 215, 0, 0.08);
+        }
+        #desktop-nav .nav-link.active { text-shadow: 0 0 5px var(--color-gold-neon); }
+
+        .desktop-nav-dropdown { position: relative; }
+        .desktop-nav-dropdown-content {
+            display: none; position: absolute; top: 100%; left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            background-color: rgba(12,12,12,0.98);
+            border: 1px solid var(--color-gold-main); border-top: none;
+            border-radius: 0 0 8px 8px; min-width: 230px;
+            z-index: 1010; padding: 0.5rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+        }
+        .desktop-nav-dropdown:hover .desktop-nav-dropdown-content {
+            display: block; opacity: 1; visibility: visible;
+            transform: translateX(-50%) translateY(0px);
+        }
+        .desktop-nav-dropdown-content a {
+            display: block; padding: 0.7rem 1.3rem;
+            color: var(--color-gold-accent); font-size: 0.7rem;
+            font-family: var(--font-heading-casino); text-transform: uppercase;
+            white-space: nowrap; transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .desktop-nav-dropdown-content a:hover {
+            background-color: var(--color-gold-main); color: var(--color-black-velvet);
+        }
+
+        #mobile-menu-btn { color: var(--color-gold-accent); transition: color 0.3s ease; }
+        #mobile-menu-btn:hover { color: var(--color-gold-neon); }
+
+        #mobile-nav-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(10,10,10,0.99);
+            backdrop-filter: blur(12px);
+            z-index: 1999; display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden;
+            transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+        }
+        #mobile-nav-overlay.open { opacity: 1; visibility: visible; }
+        #mobile-nav-overlay .mobile-nav-link {
+            font-family: var(--font-heading-casino); color: var(--color-gold-accent);
+            font-size: 1.2rem;
+            padding: 0.5rem 1rem;
+            margin: 0.3rem 0;
+            border: 2px solid transparent; border-radius: 8px;
+            width: 80%; max-width: 320px;
+            text-align: center; transition: all 0.3s ease;
+            background-color: rgba(0,0,0,0.4);
+        }
+        #mobile-nav-overlay .mobile-nav-link:hover, #mobile-nav-overlay .mobile-nav-link.active {
+            background-color: var(--color-gold-main); color: var(--color-black-velvet);
+            border-color: var(--color-gold-accent); transform: scale(1.02);
+        }
+        #mobile-nav-overlay .close-mobile-menu-btn {
+            position: absolute; top: 1.25rem; right: 1.25rem;
+            font-size: 1.8rem;
+            color: var(--color-gold-accent); background: none; border: none; cursor: pointer;
+            padding: 0.5rem; line-height: 1; transition: color 0.3s ease, transform 0.3s ease;
+        }
+        #mobile-nav-overlay .close-mobile-menu-btn:hover {
+            color: var(--color-gold-neon); transform: rotate(180deg);
+        }
+
+        .section-padding { padding: 3rem 1rem; }
+        .section-heading {
+            text-align: center; margin-bottom: 1rem;
+            color: var(--color-gold-accent);
+        }
+        .section-subheading {
+            text-align: center; margin-bottom: 2.5rem;
+            font-size: 1rem;
+            font-style: italic; color: var(--color-text-light);
+            opacity: 0.9;
+            max-width: 90%;
+            margin-left: auto; margin-right: auto;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .playing-card {
+            background-image: linear-gradient(160deg, rgba(25,25,25,0.9) 0%, rgba(12,12,12,0.95) 100%);
+            border: 2px solid var(--color-gold-main);
+            border-radius: 12px;
+            width: 100%;
+            aspect-ratio: 3 / 4.6;
+            padding: 1rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color 0.3s ease;
+            perspective: 1000px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.7);
+        }
+        .playing-card:hover {
+            transform: translateY(-10px) rotateX(5deg) scale(1.03);
+            border-color: var(--color-gold-accent);
+            box-shadow: 0 15px 35px rgba(var(--color-gold-main-rgb), 0.6),
+                        0 0 15px var(--color-gold-neon);
+        }
+        .playing-card .card-inner {
+            position: relative; width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+        }
+        .playing-card .card-face {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .playing-card .card-hero-image {
+            display: block;
+            width: 100%;
+            height: 60%;
+            object-fit: cover;
+            border-bottom: 2px solid var(--color-gold-main);
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 0.75rem;
+        }
+        .playing-card .card-content-area {
+            padding: 0.25rem 0.1rem;
+            text-align: center;
+            flex-grow: 1;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .playing-card .card-badges {
+            position: absolute; top: 0.75rem; left: 0.75rem; font-size: 1.1rem;
+        }
+        .playing-card .card-badges .suit-icon { color: var(--color-velvet-red-accent); filter: drop-shadow(0 0 2px #000); }
+        .playing-card .card-title {
+            font-family: var(--font-heading-casino); color: var(--color-gold-accent); font-size: 1rem;
+            line-height: 1.25; margin-bottom: 0.2rem;
+        }
+        .playing-card .card-location {
+            font-size: 0.65rem;
+            color: var(--color-text-light); opacity: 0.8; margin-bottom: 0.5rem;
+        }
+        .chip-stack-price {
+            position: absolute; bottom: 0.75rem; right: 0.75rem;
+            display: flex; flex-direction: column-reverse; align-items: center;
+        }
+        .chip-stack-price .chip {
+            width: 28px; height: 5.5px;
+            border-radius: 50%; margin-top: -2.8px;
+            border: 1px solid #333; box-shadow: 0 0.5px 1px rgba(0,0,0,0.4);
+        }
+        .chip-stack-price .chip.red { background-color: var(--color-velvet-red-accent); }
+        .chip-stack-price .chip.blue { background-color: #005AAA; }
+        .chip-stack-price .chip.gold { background-color: var(--color-gold-main); }
+        .chip-stack-price .price-text {
+            background-color: var(--color-black-velvet); color: var(--color-gold-accent);
+            padding: 1.5px 5px; border-radius: 3px; font-size: 0.7rem;
+            font-weight: bold; margin-top: 2.5px; border: 1px solid var(--color-gold-main);
+        }
+        .high-roller-ribbon {
+            position: absolute; top: 0.5rem; right: -1.5rem;
+            background-color: var(--color-gold-main); color: var(--color-black-velvet);
+            padding: 2px 1.25rem; font-size: 0.55rem;
+            transform: rotate(45deg); box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+            font-family: var(--font-heading-casino);
+        }
+        .exclusive-stamp {
+            position: absolute; bottom: 0.6rem; left: 0.6rem;
+            background-color: var(--color-velvet-red); color: var(--color-gold-accent);
+            padding: 2px 6px; font-size: 0.55rem; border-radius: 3px;
+            font-family: var(--font-heading-casino); transform: rotate(-8deg);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+        .playing-card .card-cta-button {
+            margin-top: auto;
+            width: calc(100% - 0.5rem);
+            margin-left: 0.25rem; margin-right: 0.25rem;
+            font-size: 0.75rem;
+            padding: 0.5rem 0.75rem;
+        }
+        .status-badge {
+            position: absolute; top: 0.75rem; right: 0.75rem;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.65rem;
+            font-family: var(--font-heading-casino);
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .status-badge.for-sale {
+            background-color: var(--color-gold-main);
+            color: var(--color-black-velvet);
+        }
+        .status-badge.for-rent {
+            background-color: var(--color-velvet-red-accent);
+            color: var(--color-text-light);
+        }
+
+
+        .btn-vegas {
+            font-family: var(--font-heading-casino); padding: 0.6rem 1.2rem;
+            border-radius: 6px; font-size: 0.85rem;
+            transition: all 0.3s ease; position: relative; overflow: hidden; border: none;
+            letter-spacing: 0.5px; cursor: pointer;
+        }
+        .btn-vegas.hit-me {
+            background: linear-gradient(145deg, var(--color-gold-accent), var(--color-gold-main));
+            color: var(--color-black-velvet); border: 2px solid var(--color-black-velvet);
+        }
+        .btn-vegas.double-down {
+            background: linear-gradient(145deg, var(--color-velvet-red-accent), var(--color-velvet-red));
+            color: var(--color-text-light); border: 2px solid var(--color-gold-accent);
+        }
+        .btn-vegas.all-in {
+            background-color: var(--color-black-velvet); color: var(--color-gold-accent);
+            border: 2px solid var(--color-gold-main);
+        }
+        .btn-vegas:hover {
+            transform: scale(1.03) translateY(-1px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Updated Our Services Section Styles */
+        .service-detail-card {
+            background-color: rgba(25,25,25,0.92); /* Slightly more opaque for better text contrast */
+            border: 1px solid var(--color-gold-main);
+            border-left: 4px solid var(--color-gold-accent); /* Prominent accent border */
+            border-radius: 10px; /* Consistent rounded corners */
+            padding: 1.5rem 1.75rem; /* Generous padding */
+            display: flex;
+            align-items: center; /* Vertically align icon and text */
+            gap: 1.25rem; /* Space between icon and text */
+            transition: all 0.35s ease-in-out; /* Slightly longer transition */
+            box-shadow: 0 5px 18px rgba(0,0,0,0.4); /* Refined shadow */
+        }
+        .service-detail-card:hover {
+            transform: translateY(-5px) scale(1.03); /* Enhanced hover effect */
+            background-color: rgba(35,35,35,0.96); /* Darker on hover */
+            box-shadow: 0 8px 25px rgba(var(--color-gold-main-rgb),0.25); /* More pronounced shadow */
+            border-color: var(--color-gold-accent); /* Gold accent border on hover */
+        }
+        .service-detail-icon {
+            font-size: 1.8rem; /* Larger icon */
+            color: var(--color-gold-accent);
+            min-width: 30px; /* Ensure icon space */
+            text-align: center;
+            transition: color 0.3s ease, transform 0.3s ease; /* Added transform transition */
+            filter: drop-shadow(0 0 4px var(--color-gold-neon));
+        }
+        .service-detail-card:hover .service-detail-icon {
+            color: var(--color-gold-neon); /* Brighter icon on hover */
+            transform: scale(1.1); /* Slight icon scale on hover */
+        }
+        .service-detail-text {
+            font-family: var(--font-body-elegant);
+            font-size: 0.95rem; /* Slightly larger text */
+            color: var(--color-text-light);
+            opacity: 0.95; /* Higher opacity for better readability */
+            line-height: 1.65;
+        }
+        /* End Updated Our Services Section Styles */
+
+
+        .reason-card {
+            background-color: rgba(25,25,25,0.88);
+            border: 1px solid var(--color-gold-main);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.35);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            height: 100%;
+        }
+        .reason-card:hover {
+            transform: translateY(-4px);
+            background-color: rgba(30,30,30,0.95);
+            box-shadow: 0 6px 18px rgba(var(--color-gold-main-rgb),0.22);
+            border-color: var(--color-gold-accent);
+        }
+        .reason-card .reason-icon {
+            font-size: 1.7rem;
+            color: var(--color-gold-accent);
+            margin-top: 0.1rem;
+            min-width: 30px;
+            text-align: center;
+            filter: drop-shadow(0 0 6px var(--color-gold-neon));
+            transition: color 0.3s ease;
+        }
+        .reason-card:hover .reason-icon {
+            color: var(--color-gold-neon);
+        }
+        .reason-card .reason-text {
+            font-family: var(--font-body-elegant);
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            opacity: 0.92;
+            line-height: 1.65;
+        }
+
+        .advantage-card {
+            background-color: rgba(18, 18, 18, 0.85);
+            border: 1px solid var(--color-gold-main);
+            border-radius: 10px; padding: 1.75rem 1.5rem; text-align: center;
+            transition: all 0.3s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            display: flex; flex-direction: column; height: 100%;
+        }
+        .advantage-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            background-color: rgba(25, 25, 25, 0.9);
+            box-shadow: 0 10px 25px rgba(var(--color-gold-accent-rgb),0.2);
+        }
+        .advantage-card .advantage-icon {
+            font-size: 2.5rem;
+            color: var(--color-gold-accent); margin-bottom: 1rem;
+            filter: drop-shadow(0 0 8px var(--color-gold-neon));
+        }
+        .advantage-card .advantage-title {
+            font-family: var(--font-heading-casino);
+            color: var(--color-gold-main); margin-bottom: 0.75rem;
+            font-size: 1.3rem;
+        }
+        .advantage-card .advantage-description {
+            font-size: 0.85rem;
+            color: var(--color-text-light); opacity: 0.85; line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .insight-card {
+            background-color: rgba(10,10,10,0.9);
+            border: 1px solid var(--color-gold-main);
+            border-radius: 8px; padding: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            height: 100%; display: flex; flex-direction: column;
+        }
+        .insight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(var(--color-gold-main-rgb),0.3);
+        }
+        .insight-icon {
+            font-size: 2.2rem;
+            color: var(--color-gold-accent); margin-bottom: 0.75rem;
+            line-height: 1;
+        }
+        .insight-title {
+            font-family: var(--font-heading-casino);
+            color: var(--color-gold-main);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .insight-description {
+            font-size: 0.8rem;
+            color: var(--color-text-light); opacity: 0.8;
+            line-height: 1.55;
+            flex-grow: 1;
+        }
+
+        .global-investment-card {
+            background-color: rgba(20, 20, 20, 0.85);
+            border: 1px solid var(--color-gold-main);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+        }
+        .global-investment-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 35px rgba(var(--color-gold-main-rgb),0.35);
+        }
+        .global-investment-icon-wrapper {
+            margin-bottom: 1.25rem;
+            display: flex;
+            gap: 0.75rem;
+        }
+        .global-investment-icon-wrapper i {
+            filter: drop-shadow(0 0 5px var(--color-gold-neon));
+            font-size: 2.5rem;
+            color: var(--color-gold-accent);
+        }
+        .global-investment-title {
+            font-family: var(--font-heading-casino);
+            color: var(--color-gold-accent);
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+        .global-investment-subtitle {
+            font-family: var(--font-body-elegant);
+            color: var(--color-gold-main);
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .global-investment-description {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            opacity: 0.85;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        .global-investment-card .btn-vegas {
+            margin-top: auto;
+            display: inline-block;
+        }
+
+        .program-card {
+            background-color: rgba(18,18,18,0.9);
+            border: 1px solid var(--color-gold-main);
+            border-left: 4px solid var(--color-gold-accent);
+            border-radius: 8px;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(var(--color-gold-accent-rgb),0.15);
+        }
+        .program-title {
+            font-family: var(--font-heading-casino);
+            color: var(--color-gold-accent);
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        .program-features {
+            list-style: none;
+            padding-left: 0;
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+            opacity: 0.9;
+        }
+        .program-features li {
+            padding-left: 1.5em;
+            text-indent: -1.5em;
+            margin-bottom: 0.6rem;
+            line-height: 1.6;
+        }
+        .program-features li::before {
+            content: "⚜️";
+            color: var(--color-gold-main);
+            margin-right: 0.5em;
+            font-size: 0.8em;
+        }
+        .program-features li strong {
+            color: var(--color-gold-neon);
+            font-weight: 600;
+        }
+
+        .support-feature-card {
+            background-color: rgba(25,25,25,0.85);
+            border: 1px solid var(--color-gold-main);
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            height: 100%;
+        }
+        .support-feature-card:hover {
+            transform: translateY(-5px) scale(1.01);
+            background-color: rgba(30,30,30,0.92);
+            box-shadow: 0 8px 20px rgba(var(--color-gold-main-rgb),0.2);
+            border-color: var(--color-gold-accent);
+        }
+        .support-feature-card .support-feature-icon {
+            font-size: 2rem;
+            color: var(--color-gold-accent);
+            margin-bottom: 0.75rem;
+            filter: drop-shadow(0 0 5px var(--color-gold-neon));
+            transition: color 0.3s ease;
+        }
+        .support-feature-card:hover .support-feature-icon {
+             color: var(--color-gold-neon);
+        }
+        .support-feature-card .support-feature-text {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+            opacity: 0.9;
+            line-height: 1.55;
+            font-family: var(--font-body-elegant);
+        }
+
+
+        .neighborhood-card {
+            position: relative; border-radius: 10px; overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.45);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .neighborhood-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(var(--color-gold-main-rgb),0.35);
+        }
+        .neighborhood-card img {
+            width: 100%; height: 220px;
+            object-fit: cover; transition: transform 0.4s ease;
+        }
+        .neighborhood-card:hover img { transform: scale(1.08); }
+        .neighborhood-card-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.8) 60%, transparent 100%);
+            padding: 1rem;
+            text-align: center;
+        }
+        .neighborhood-card .neighborhood-name {
+             color: var(--color-gold-accent); margin-bottom: 0.3rem;
+            text-shadow: 0 1px 2px #000;
+            font-size: 1.3rem;
+        }
+        .neighborhood-card .neighborhood-description {
+            font-size: 0.75rem;
+            color: var(--color-text-light); opacity: 0.9; margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+        .neighborhood-card .explore-btn {
+            padding: 0.4rem 0.8rem; font-size: 0.7rem;
+        }
+
+        .testimonial-card-new {
+            background-color: var(--color-black-velvet);
+            border: 1px solid var(--color-gold-main);
+            padding: 1.5rem; border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            text-align: center;
+        }
+        .testimonial-card-new .client-image {
+            width: 60px; height: 60px;
+            border-radius: 50%; object-fit: cover;
+            margin: 0 auto 0.75rem auto;
+            border: 2px solid var(--color-gold-accent);
+        }
+        .testimonial-card-new .client-quote {
+            font-style: italic; color: var(--color-text-light);
+            opacity: 0.85; margin-bottom: 0.75rem;
+            font-size: 0.85rem;
+            line-height: 1.55;
+        }
+        .testimonial-card-new .client-name {
+            color: var(--color-gold-accent);
+            font-size: 1rem;
+        }
+        .testimonial-card-new .client-location {
+            font-size: 0.7rem;
+            color: var(--color-text-light); opacity: 0.7;
+        }
+        .testimonial-card-new .quote-icon {
+            font-size: 1.8rem;
+            color: var(--color-gold-main); opacity: 0.15;
+            margin-bottom: 0.3rem;
+        }
+
+        .agent-showcase-card {
+            background-color: var(--color-black-velvet);
+            border: 1px solid var(--color-gold-main);
+            border-radius: 10px; padding: 1.25rem; text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .agent-showcase-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(var(--color-gold-main-rgb),0.25);
+        }
+        .agent-showcase-card .agent-photo {
+            width: 90px; height: 90px;
+            border-radius: 50%; object-fit: cover;
+            margin: 0 auto 0.75rem auto;
+            border: 3px solid var(--color-gold-accent);
+        }
+        .agent-showcase-card .agent-name {
+            color: var(--color-gold-accent); margin-bottom: 0.2rem;
+            font-size: 1.1rem;
+        }
+        .agent-showcase-card .agent-title {
+            font-size: 0.75rem;
+            color: var(--color-velvet-red-accent); font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        .agent-showcase-card .agent-stats {
+            font-size: 0.7rem;
+            color: var(--color-text-light); opacity: 0.8;
+            margin-bottom: 0.75rem; line-height: 1.3;
+        }
+        .agent-showcase-card .contact-btn {
+            padding: 0.4rem 0.8rem; font-size: 0.65rem;
+        }
+
+        #contact-us-main {
+            background: linear-gradient(rgba(18,18,18,0.9), rgba(18,18,18,0.95)), url('10.png') no-repeat center center;
+            background-size: cover;
+        }
+        #contact-us-main .contact-form-container, #contact-us-main .contact-details-container {
+            background-color: rgba(0,0,0,0.5);
+            border: 1px solid var(--color-gold-main);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+        #contact-us-main .contact-details-container p, #contact-us-main .contact-details-container a {
+            color: var(--color-text-light);
+            opacity: 0.9;
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+        }
+         #contact-us-main .contact-details-container i {
+            color: var(--color-gold-accent);
+            margin-right: 0.75rem;
+            width: 20px;
+            text-align: center;
+        }
+        #contact-us-main .contact-details-container a:hover {
+            color: var(--color-gold-accent);
+            opacity: 1;
+        }
+        #contact-us-main .map-embed-container {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--color-gold-main);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+
+        .form-input, .form-select {
+            background-color: rgba(255,255,255,0.03);
+            border: 1px solid var(--color-gold-main);
+            color: var(--color-text-light);
+            border-radius: 6px; padding: 0.65rem 0.9rem;
+            font-size: 0.8rem;
+            width: 100%;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+        }
+        .form-input::placeholder, .form-select { color: rgba(255,215,0,0.5); }
+        .form-input:focus, .form-select:focus {
+            border-color: var(--color-gold-accent);
+            box-shadow: 0 0 0 2px rgba(var(--color-gold-accent-rgb),0.2);
+            background-color: rgba(255,255,255,0.05);
+        }
+        .form-label {
+            display: block; text-align: left;
+            font-size: 0.75rem; color: var(--color-gold-accent);
+            margin-bottom: 0.25rem; font-family: var(--font-heading-casino);
+            letter-spacing: 0.5px;
+        }
+
+        .footer-lounge {
+            background-color: #000; padding: 3rem 1rem;
+            border-top: 4px solid var(--color-gold-main);
+            background-image: url('https://www.transparenttextures.com/patterns/argyle.png'), linear-gradient(to bottom, #181818, #000);
+            background-blend-mode: overlay;
+        }
+        .footer-lounge .footer-heading {
+            font-size: 1.8rem;
+             margin-bottom: 1rem;
+        }
+        .footer-lounge .divider-chain {
+            height: 1px; background: linear-gradient(90deg, transparent, var(--color-gold-accent), transparent);
+            margin: 1.5rem auto; width: 60%;
+        }
+        .footer-lounge .social-token {
+            display: inline-block; width: 32px; height: 32px;
+            background-color: var(--color-gold-main); color: var(--color-black-velvet);
+            border-radius: 50%; line-height: 32px; text-align: center;
+            margin: 0 0.4rem;
+            transition: all 0.3s ease; border: 1px solid var(--color-gold-accent);
+            font-size: 0.8rem;
+        }
+        .footer-lounge .social-token:hover {
+            transform: scale(1.15) rotate(10deg); background-color: var(--color-gold-accent);
+        }
+        .footer-lounge .vip-form-title {
+             font-size: 0.9rem; margin-bottom: 0.5rem;
+        }
+        .footer-lounge .vip-form input {
+            background-color: rgba(255,255,255,0.05); border: 1px solid var(--color-gold-main);
+            color: var(--color-text-light); border-radius: 5px; padding: 0.5rem;
+            font-size: 0.8rem;
+        }
+        .footer-lounge .vip-form button {
+            background-color: var(--color-velvet-red-accent); color: var(--color-text-light);
+            padding: 0.5rem 0.8rem; border-radius: 5px; font-family: var(--font-heading-casino);
+            font-size: 0.8rem;
+        }
+        .footer-lounge .footer-links a {
+             color: var(--color-text-light); opacity: 0.6; font-size: 0.7rem;
+             transition: opacity 0.3s ease, color 0.3s ease;
+        }
+        .footer-lounge .footer-links a:hover { opacity: 1; color: var(--color-gold-accent); }
+        .footer-lounge .copyright-text { font-size: 0.65rem; }
+        .footer-lounge .design-credit-text { font-size: 0.6rem; }
+
+        #custom-modal-overlay {
+            transition: opacity 0.3s ease-in-out;
+        }
+        #custom-modal-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #custom-modal-overlay.flex {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #custom-modal-content {
+            transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+        }
+        #custom-modal-overlay.flex #custom-modal-content {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+        #custom-modal-content.scale-95 {
+            transform: scale(0.95) translateY(-20px);
+        }
+        #custom-modal-body {
+            max-height: 70vh;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+         #custom-modal-body::-webkit-scrollbar {
+            width: 8px;
+        }
+        #custom-modal-body::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+        #custom-modal-body::-webkit-scrollbar-thumb {
+            background: var(--color-gold-main);
+            border-radius: 4px;
+        }
+        #custom-modal-body::-webkit-scrollbar-thumb:hover {
+            background: var(--color-gold-accent);
+        }
+        .modal-property-image {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--color-gold-main);
+        }
+        .modal-property-features {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 1rem;
+        }
+        .modal-property-features li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            opacity: 0.9;
+        }
+        .modal-property-features li i {
+            color: var(--color-gold-accent);
+            margin-right: 0.75rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .scroll-animate.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .scroll-animate.is-visible .playing-card,
+        .scroll-animate.is-visible .service-detail-card, /* Updated from .service-card */
+        .scroll-animate.is-visible .reason-card,
+        .scroll-animate.is-visible .advantage-card,
+        .scroll-animate.is-visible .insight-card,
+        .scroll-animate.is-visible .global-investment-card,
+        .scroll-animate.is-visible .program-card,
+        .scroll-animate.is-visible .support-feature-card,
+        .scroll-animate.is-visible .neighborhood-card,
+        .scroll-animate.is-visible .testimonial-card-new,
+        .scroll-animate.is-visible .agent-showcase-card {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInSlideUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInSlideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (min-width: 640px) { /* sm */
+            #main-header-v2 .logo-icon { font-size: 1.6rem; margin-right: 0.5rem; }
+            #main-header-v2 .logo-text { font-size: 1.8rem; }
+            #desktop-nav .nav-link { font-size: 0.7rem; padding: 0.5rem 0.6rem;}
+            .desktop-nav-dropdown-content a { font-size: 0.7rem; }
+            #mobile-nav-overlay .mobile-nav-link { font-size: 1.2rem; padding: 0.5rem 1rem; margin: 0.3rem 0;}
+            #mobile-nav-overlay .close-mobile-menu-btn { font-size: 2rem; }
+
+            .section-padding { padding: 3.5rem 1rem; }
+            .section-heading { font-size: 2.5rem; }
+            .section-subheading { font-size: 1.1rem; }
+
+            .playing-card {
+                padding: 0.8rem;
+                aspect-ratio: 3 / 4.4;
+            }
+            .playing-card .card-hero-image { height: 60%; }
+            .playing-card .card-title { font-size: 1.05rem; }
+            .playing-card .card-location { font-size: 0.7rem; }
+            .chip-stack-price .chip { width: 32px; height: 6.5px; }
+            .chip-stack-price .price-text { font-size: 0.75rem; }
+            .playing-card .card-cta-button { font-size: 0.8rem; padding: 0.55rem 0.8rem;}
+
+            .service-detail-icon {font-size: 1.6rem;} /* sm */
+            .service-detail-text {font-size: 0.9rem;} /* sm */
+
+
+            .reason-card { padding: 1.75rem; }
+            .reason-card .reason-icon { font-size: 1.8rem; }
+            .reason-card .reason-text { font-size: 0.9rem; }
+
+            .advantage-card .advantage-icon {font-size: 2.8rem;}
+            .advantage-card .advantage-title {font-size: 1.5rem;}
+            .advantage-card .advantage-description {font-size: 0.9rem;}
+
+            .insight-icon { font-size: 2.5rem; }
+            .insight-title { font-size: 1.4rem; }
+            .insight-description { font-size: 0.85rem; }
+
+            .global-investment-icon-wrapper i { font-size: 2.8rem; }
+            .global-investment-title { font-size: 1.7rem; }
+            .global-investment-subtitle { font-size: 1.1rem; }
+            .global-investment-description { font-size: 0.95rem; }
+
+            .program-title { font-size: 1.8rem; }
+            .program-features { font-size: 0.95rem; }
+            .support-feature-card .support-feature-icon { font-size: 2.2rem; }
+            .support-feature-card .support-feature-text { font-size: 0.9rem; }
+
+
+            .neighborhood-card img { height: 250px; }
+            .neighborhood-card .neighborhood-name {font-size: 1.6rem;}
+            .neighborhood-card .neighborhood-description {font-size: 0.8rem;}
+            .neighborhood-card .explore-btn { padding: 0.45rem 0.9rem; font-size: 0.75rem; }
+
+            .testimonial-card-new .client-image {width: 70px; height: 70px;}
+            .testimonial-card-new .client-quote {font-size: 0.9rem;}
+            .testimonial-card-new .client-name {font-size: 1.2rem;}
+            .testimonial-card-new .client-location {font-size: 0.75rem;}
+
+            .agent-showcase-card .agent-photo {width: 100px; height: 100px;}
+            .agent-showcase-card .agent-name {font-size: 1.3rem;}
+            .agent-showcase-card .agent-title {font-size: 0.8rem;}
+            .agent-showcase-card .agent-stats {font-size: 0.75rem;}
+            .agent-showcase-card .contact-btn { padding: 0.45rem 0.9rem; font-size: 0.7rem;}
+
+            #contact-us-main .contact-form-container, #contact-us-main .contact-details-container { padding: 2rem; }
+            #contact-us-main .contact-details-container p, #contact-us-main .contact-details-container a { font-size: 1rem; }
+
+
+            .form-input, .form-select { font-size: 0.85rem; padding: 0.7rem 0.95rem; }
+            .form-label { font-size: 0.8rem; }
+
+            .footer-lounge .footer-heading { font-size: 2rem; }
+            .footer-lounge .social-token { width: 36px; height: 36px; line-height: 36px; font-size: 0.85rem; }
+            .footer-lounge .vip-form-title { font-size: 1rem; }
+            .footer-lounge .vip-form input, .footer-lounge .vip-form button { font-size: 0.85rem; padding: 0.55rem; }
+            .footer-lounge .footer-links a { font-size: 0.75rem; }
+            .footer-lounge .copyright-text { font-size: 0.7rem; }
+            .footer-lounge .design-credit-text { font-size: 0.65rem; }
+        }
+
+        @media (min-width: 768px) { /* md */
+            #main-header-v2 .logo-icon { font-size: 1.8rem; }
+            #main-header-v2 .logo-text { font-size: 2.2rem; }
+            #desktop-nav .nav-link { font-size: 0.75rem; padding: 0.6rem 0.7rem;}
+            .desktop-nav-dropdown-content a { font-size: 0.8rem; }
+
+            .section-padding { padding: 5rem 1.5rem; }
+            .section-heading { font-size: 3rem; }
+            .section-subheading { font-size: 1.2rem; }
+
+            .playing-card { aspect-ratio: 3 / 4.3; }
+            .playing-card .card-title { font-size: 1.2rem; }
+            .playing-card .card-location { font-size: 0.8rem; }
+            .chip-stack-price .chip { width: 35px; height: 7px; }
+            .chip-stack-price .price-text { font-size: 0.8rem; }
+            .playing-card .card-cta-button { font-size: 0.85rem; padding: 0.6rem 1rem;}
+
+            .service-detail-icon {font-size: 1.75rem;} /* md */
+            .service-detail-text {font-size: 0.95rem;} /* md */
+
+            .reason-card { padding: 1.75rem 2rem; }
+            .reason-card .reason-icon { font-size: 2rem; }
+            .reason-card .reason-text { font-size: 0.95rem; }
+
+            .advantage-card .advantage-icon {font-size: 3rem;}
+            .advantage-card .advantage-title {font-size: 1.7rem;}
+            .advantage-card .advantage-description {font-size: 0.95rem;}
+
+            .insight-icon { font-size: 2.8rem; }
+            .insight-title { font-size: 1.5rem; }
+            .insight-description { font-size: 0.9rem; }
+
+            .global-investment-icon-wrapper i { font-size: 3rem; }
+            .global-investment-title { font-size: 1.8rem; }
+            .global-investment-subtitle { font-size: 1.2rem; }
+            .global-investment-description { font-size: 1rem; }
+
+            .program-card { padding: 2rem 2.5rem; }
+            .program-title { font-size: 2rem; }
+            .program-features { font-size: 1rem; }
+            .support-feature-card .support-feature-icon { font-size: 2.5rem; }
+            .support-feature-card .support-feature-text { font-size: 0.95rem; }
+
+            .neighborhood-card img { height: 280px; }
+            .neighborhood-card .neighborhood-name {font-size: 1.8rem;}
+            .neighborhood-card .neighborhood-description {font-size: 0.85rem;}
+            .neighborhood-card .explore-btn { padding: 0.5rem 1rem; font-size: 0.8rem; }
+
+            .testimonial-card-new .client-image {width: 75px; height: 75px;}
+            .testimonial-card-new .client-quote {font-size: 0.95rem;}
+            .testimonial-card-new .client-name {font-size: 1.3rem;}
+
+            .agent-showcase-card .agent-photo {width: 110px; height: 110px;}
+            .agent-showcase-card .agent-name {font-size: 1.5rem;}
+            .agent-showcase-card .contact-btn { padding: 0.5rem 1rem; font-size: 0.75rem;}
+
+            #contact-us-main .contact-form-container, #contact-us-main .contact-details-container { padding: 2.5rem; }
+
+
+            .form-input, .form-select { font-size: 0.9rem; }
+            .form-label { font-size: 0.85rem; }
+
+            .footer-lounge .footer-heading { font-size: 2.2rem; }
+        }
+        @media (min-width: 1024px) { /* lg */
+            #main-header-v2 .logo-text { font-size: 2.5rem; }
+            #desktop-nav .nav-link { font-size: 0.8rem; }
+            .desktop-nav-dropdown-content a { font-size: 0.85rem; }
+            #mobile-nav-overlay .mobile-nav-link { font-size: 1.4rem; }
+
+            .section-heading { font-size: 3.2rem; }
+            .section-subheading { font-size: 1.3rem; }
+            .playing-card {
+                padding: 1rem;
+            }
+            .playing-card .card-hero-image { height: 60%; }
+
+            .service-detail-icon {font-size: 2rem;} /* lg */
+            .service-detail-text {font-size: 1rem;} /* lg */
+
+
+            .reason-card .reason-text { font-size: 1rem; }
+
+             .insight-icon { font-size: 3rem; }
+             .insight-title { font-size: 1.7rem; }
+             .insight-description { font-size: 1rem; }
+
+             .global-investment-icon-wrapper i { font-size: 3.2rem; }
+             .global-investment-title { font-size: 2rem; }
+             .global-investment-subtitle { font-size: 1.3rem; }
+             .global-investment-description { font-size: 1.05rem; }
+
+             .program-title { font-size: 2.2rem; }
+             .support-feature-card .support-feature-text { font-size: 1rem; }
+        }
+
+        .hidden-section { display: none; }
+
+    </style>
+</head>
+<body class="felt-background">
+    <header id="main-header-v2">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <a href="#hero-section-v2" class="logo-link">
+                    <img src="logo8.png" alt="Premio Decor Logo" class="logo-image-style">
+                </a>
+
+                <nav id="desktop-nav" class="hidden md:flex items-center space-x-0">
+                    <a href="#hero-section-v2" class="nav-link active">Home</a>
+                    <div class="desktop-nav-dropdown">
+                        <button class="nav-link properties-nav-link flex items-center">
+                            Properties <i class="fas fa-chevron-down text-xs ml-1.5 opacity-70"></i>
+                        </button>
+                        <div class="desktop-nav-dropdown-content">
+                            <a href="#featured-properties-new" class="nav-sublink">Featured Listings</a>
+                            <a href="#all-properties" class="nav-sublink">All For Sale</a>
+                            <a href="#all-properties" class="nav-sublink">All For Rent</a>
+                        </div>
+                    </div>
+                    <a href="#our-mission" class="nav-link our-mission-nav-link">Mission</a>
+                    <a href="#why-choose-us" class="nav-link why-choose-us-nav-link">Why Us</a>
+                    <a href="#our-services-new" class="nav-link services-nav-link">Services</a>
+                    <a href="#kroyale-advantage" class="nav-link kroyale-advantage-nav-link">Advantage</a>
+                    <a href="#market-insights" class="nav-link market-insights-nav-link">Insights</a>
+                    <a href="#global-investment" class="nav-link global-investment-nav-link">Global</a>
+                    <a href="#our-team-new" class="nav-link about-nav-link">About Us</a>
+                    <a href="#contact-us-main" class="nav-link contact-us-nav-link">Contact</a>
+                </nav>
+
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="p-2 text-2xl" aria-label="Open Menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="mobile-nav-overlay" class="opacity-0 visibility-hidden">
+        <button id="close-mobile-menu-btn" class="close-mobile-menu-btn" aria-label="Close Menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="#hero-section-v2" class="mobile-nav-link">Home</a>
+        <a href="#featured-properties-new" class="mobile-nav-link">Featured Listings</a>
+        <a href="#all-properties" class="mobile-nav-link">All Properties</a>
+        <a href="#our-mission" class="mobile-nav-link">Our Mission</a>
+        <a href="#why-choose-us" class="mobile-nav-link">Why Choose Us</a>
+        <a href="#our-services-new" class="mobile-nav-link">Services</a>
+        <a href="#kroyale-advantage" class="mobile-nav-link">Our Advantage</a>
+        <a href="#market-insights" class="mobile-nav-link">Market Insights</a>
+        <a href="#global-investment" class="mobile-nav-link">Global</a>
+        <a href="#investment-immigration-details" class="mobile-nav-link">Invest & Reside</a>
+        <a href="#our-team-new" class="mobile-nav-link">About Us</a>
+        <a href="#contact-us-main" class="mobile-nav-link">Contact Us</a>
+    </div>
+
+    <section id="hero-section-v2"
+             class="relative flex items-center justify-center text-center text-white scroll-animate"
+             style="min-height: 85vh;
+                    background-image: url('1.png');
+                    background-size: cover;
+                    background-position: center center;
+                    background-attachment: fixed;">
+        <div class="absolute inset-0 bg-black bg-opacity-75 z-0"></div>
+        <div class="relative z-10 container mx-auto px-4 py-16 md:py-24">
+            <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-casino font-bold hero-title-custom mb-6 leading-tight">
+                Invest in Unrivaled Spaces
+            </h1>
+            <p class="text-lg sm:text-xl md:text-2xl lg:text-3xl font-body-elegant text-white hero-subheadline-custom mb-10 max-w-4xl mx-auto leading-relaxed">
+                Discover Karachi's most exclusive properties & construction solutions. Where premium design meets quality living with Premio Decor.
+            </p>
+            <div class="space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="#featured-properties-new"
+                   class="btn-vegas hit-me text-base sm:text-lg py-3 px-8 inline-block button-neon-glow transform hover:scale-105 transition-transform duration-300">
+                    Explore Premium Listings <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+                <a href="#our-services-new"
+                   class="btn-vegas all-in text-base sm:text-lg py-3 px-8 inline-block transform hover:scale-105 transition-transform duration-300">
+                    Our Expert Services <i class="fas fa-concierge-bell ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <section id="featured-properties-new" class="section-padding felt-background pt-24 md:pt-32 scroll-animate"> <div class="container mx-auto px-4">
+                <h2 class="section-heading neon-glow-gold">Signature Properties</h2>
+                <p class="section-subheading">A handpicked selection of our most prestigious properties. Your dream space awaits.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                    <div class="playing-card">
+                        <div class="card-inner"> <div class="card-face">
+                                <img src="1.png" alt="Defence Mansion" class="card-hero-image" onerror="this.onerror=null;this.src='https://placehold.co/600x400/121212/B8860B?text=Property+Image';">
+                                <div class="card-badges"><span class="suit-icon text-red-500">♠</span></div>
+                                <div class="card-content-area">
+                                    <h3 class="card-title">The Sovereign Estate</h3>
+                                    <p class="card-location">Defence Phase 6, Karachi</p>
+                                </div>
+                                <div class="chip-stack-price" title="$3.2M">
+                                    <div class="price-text">$3.2M</div>
+                                    <div class="chip gold"></div><div class="chip red"></div><div class="chip blue"></div>
+                                </div>
+                                <div class="high-roller-ribbon">PREMIUM</div>
+                                <button class="btn-vegas hit-me card-cta-button view-property-details-btn" data-propertyid="featured1">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="playing-card">
+                        <div class="card-inner">
+                            <div class="card-face">
+                                <img src="2.png" alt="Clifton Penthouse" class="card-hero-image" onerror="this.onerror=null;this.src='https://placehold.co/600x400/121212/B8860B?text=Property+Image';">
+                                <div class="card-badges"><span class="suit-icon text-black">♥</span></div>
+                                <div class="card-content-area">
+                                    <h3 class="card-title">Velvet Sky Lounge</h3>
+                                    <p class="card-location">Clifton Block 4, Karachi</p>
+                                </div>
+                                <div class="chip-stack-price" title="$2.1M">
+                                    <div class="price-text">$2.1M</div>
+                                    <div class="chip gold"></div><div class="chip red"></div>
+                                </div>
+                                <button class="btn-vegas hit-me card-cta-button view-property-details-btn" data-propertyid="featured2">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="playing-card">
+                        <div class="card-inner">
+                            <div class="card-face">
+                                <img src="3.png" alt="Exclusive Villa" class="card-hero-image" onerror="this.onerror=null;this.src='https://placehold.co/600x400/121212/B8860B?text=Property+Image';">
+                                <div class="card-badges"><span class="suit-icon text-red-500">♣</span></div>
+                                <div class="card-content-area">
+                                    <h3 class="card-title">The Golden Key</h3>
+                                    <p class="card-location">Off-Market, Prime Location</p>
+                                </div>
+                                <div class="chip-stack-price" title="POA">
+                                     <div class="price-text">P.O.A</div>
+                                    <div class="chip gold"></div><div class="chip gold"></div><div class="chip gold"></div>
+                                </div>
+                                <div class="exclusive-stamp">EXCLUSIVE</div>
+                                <button class="btn-vegas all-in card-cta-button inquire-property-btn" data-propertyid="featured3">Inquire Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUR MISSION SECTION - NEW -->
+        <section id="our-mission" class="section-padding felt-background scroll-animate">
+            <div class="container mx-auto px-4">
+                <h2 class="section-heading neon-glow-gold">Our Mission</h2>
+                <div class="max-w-3xl mx-auto text-center bg-black-velvet bg-opacity-60 p-6 md:p-10 rounded-xl shadow-2xl border-2 border-gold-main">
+                    <p class="text-lg md:text-xl lg:text-2xl text-text-light opacity-95 leading-relaxed font-body-elegant">
+                        To simplify complex real estate and immigration procedures for buyers, sellers, and investors through trustworthy advice and premium client support.
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- END OUR MISSION SECTION -->
+
+        <!-- WHY CHOOSE US SECTION - UPDATED -->
+        <section id="why-choose-us" class="section-padding felt-background scroll-animate">
+            <div class="container mx-auto px-4">
+                <h2 class="section-heading neon-glow-gold">Why Choose Us?</h2>
+                <!-- Removed old subheading -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 max-w-5xl mx-auto">
+                    <div class="reason-card">
+                        <i class="fas fa-users-cog reason-icon"></i>
+                        <p class="reason-text">Multilingual expert agents providing tailored advice and clear communication.</p>
+                    </div>
+                    <div class="reason-card">
+                        <i class="fas fa-handshake-angle reason-icon"></i> <!-- Changed icon -->
+                        <p class="reason-text">Comprehensive end-to-end assistance, guiding you through every step of the process.</p>
+                    </div>
+                    <div class="reason-card">
+                        <i class="fas fa-award reason-icon"></i>
+                        <p class="reason-text">A proven client satisfaction record built on trust, integrity, and successful outcomes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END WHY CHOOSE US SECTION -->
+
+        <!-- OUR SERVICES SECTION - UPDATED -->
+        <section id="our-services-new" class="section-padding bg-black-velvet scroll-animate">
+            <div class="container mx-auto px-4">
+                <h2 class="section-heading neon-glow-gold">Our Services</h2>
+                <p class="section-subheading">Comprehensive Real Estate & Investment Solutions</p>
+                <p class="text-center text-text-light opacity-90 leading-relaxed md:text-lg max-w-3xl mx-auto mb-10 md:mb-12">
+                    Premio Decor provides a full suite of services for individuals, families, and businesses:
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-5xl mx-auto">
+                    <div class="service-detail-card lg:col-span-1"> <!-- Explicitly set col-span for clarity -->
+                        <i class="fas fa-city service-detail-icon"></i>
+                        <p class="service-detail-text">Residential and Commercial Property Sales & Leasing</p>
+                    </div>
+                    <div class="service-detail-card lg:col-span-1">
+                        <i class="fas fa-chart-line service-detail-icon"></i>
+                        <p class="service-detail-text">Real Estate Investment Advisory (Dubai & Turkey)</p>
+                    </div>
+                    <div class="service-detail-card lg:col-span-1">
+                        <i class="fas fa-user-check service-detail-icon"></i>
+                        <p class="service-detail-text">Golden Visa & Citizenship Assistance</p>
+                    </div>
+                    <div class="service-detail-card lg:col-span-1 sm:col-span-2 md:col-span-1 lg:col-start-1 lg:col-span-1"> <!-- For 5 items, adjust last row -->
+                        <i class="fas fa-file-signature service-detail-icon"></i>
+                        <p class="service-detail-text">Legal, Tax & Document Guidance</p>
+                    </div>
+                    <div class="service-detail-card lg:col-span-1">
+                        <i class="fas fa-paint-roller service-detail-icon"></i>
+                        <p class="service-detail-text">Interior Design & Furnishing Consultation</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- END OUR SERVICES SECTION -->
+
+
+        <section id="kroyale-advantage" class="section-padding felt-background scroll-animate">
+            <div class="container mx-auto px-4">
+                <h2 class="section-heading neon-glow-gold">The Premio Advantage</h2>
+                <p class="section-subheading">Why discerning clients choose us for their property and construction needs.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                    <div class="advantage-card">
+                        <div class="advantage-icon"><i class="fas fa-crown"></i></div>
+                        <h3 class="advantage-title">Premium Service</h3>
+                        <p class="advantage-description">Experience VIP service from start to finish. We ensure a bespoke and unparalleled journey in luxury real estate and construction.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3 class="advantage-title">Integrity & Trust</h3>
+                        <p class="advantage-description">Your peace of mind is paramount. We operate with complete transparency and integrity, safeguarding your interests throughout every project.</p>
+                    </div>
+                    <div class="advantage-card">
+                        <div class="advantage-icon"><i class="fas fa-gem"></i></div>
+                        <h3 class="advantage-title">Exclusive Opportunities</h3>
+                        <p class="advantage-description">Gain access to off-market properties and unique design-build opportunities. We hold the keys to Karachi's most coveted addresses and projects.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="market-insights" class="section-padding bg-black-velvet scroll-animate">
+            <div class="container mx-auto px-4">
+                <h2 class="section-heading neon-glow-gold">Expert Market Insights</h2>
+                <p class="section-subheading">Stay ahead with our exclusive market intelligence for realty and construction.</p>
+
+                <div class="max-w-5xl mx-auto mb-10">
+                    <p class="text-center text-text-light opacity-90 leading-relaxed md:text-lg">
+                        Karachi's luxury real estate and construction market is dynamic and constantly evolving. At Premio Decor, we provide our clients with <strong class="text-gold-main">Expert Insights</strong> – comprehensive market analysis, trend forecasting, and strategic advice for both property and construction ventures. We track key indicators to ensure you're always making the most informed decisions.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 mb-12">
+                    <div class="insight-card text-center">
+                        <div class="insight-icon"><i class="fas fa-chart-pie"></i></div>
+                        <h3 class="insight-title">Market Trend Analysis</h3>
+                        <p class="insight-description">Deep dives into current market trends, price fluctuations, and demand shifts in Karachi's prime localities and construction sectors.</p>
+                    </div>
+                    <div class="insight-card text-center">
+                        <div class="insight-icon"><i class="fas fa-bullseye"></i></div>
+                        <h3 class="insight-title">Investment Hotspots</h3>
+                        <p class="insight-description">Identifying emerging high-yield zones and off-market property opportunities with significant growth potential.</p>
+                    </div>
+                    <div class="insight-card text-center">
+                        <div class="insight-icon"><i class="fas fa-balance-scale-right"></i></div>
+                        <h3 class="insight-title">Regulatory Updates</h3>
+                        <p class="insight-description">Keeping you informed about the latest real estate & construction regulations, taxation policies, and their impact on your investments.</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <a href="#contact-us-main" class="btn-vegas double-down button-neon-glow text-lg px-8 py-3 scroll-to-contact-form-btn">
+                        Get Briefing <i class="fas fa-user-tie ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="global-investment" class="section-padding bg-black-velvet scroll-animate">
+            <div class="container mx-auto px-4">
+                <h2 class="section-heading neon-glow-gold">Expand Your Horizons</h2>
+                <p class="section-subheading">Explore lucrative property investments and residency opportunities in Dubai & Turkey.</p>
+                <div class="grid md:grid-cols-2 gap-8 md:gap-12 max-w-5xl mx-auto">
+                    <div class="global-investment-card">
+                        <div class="global-investment-icon-wrapper">
+                            <i class="fas fa-globe-europe"></i><i class="fas fa-landmark"></i>
+                        </div>
+                        <h3 class="global-investment-title">Global Property Investment</h3>
+                        <p class="global-investment-subtitle">Dubai & Turkey</p>
+                        <p class="global-investment-description">
+                            Unlock prime real estate opportunities in two of the world's most dynamic markets. We guide you through every step of your international property acquisition, ensuring secure and profitable investments.
+                        </p>
+                    </div>
+                    <div class="global-investment-card">
+                        <div class="global-investment-icon-wrapper">
+                            <i class="fas fa-passport"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3 class="global-investment-title">Residency & Citizenship</h3>
+                        <p class="global-investment-subtitle">Investment Immigration Pathways</p>
+                        <p class="global-investment-description">
+                            Secure your future and global mobility. Invest in property to gain eligibility for programs like Turkey's Citizenship by Investment or Dubai's Golden Visa.
+                        </p>
+                        <a href="#investment-immigration-details" class="btn-vegas all-in mt-4 text-sm">Learn More <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+                 <div class="text-center mt-12">
+                    <a href="#contact-us-main" class="btn-vegas hit-me text-lg px-10 py-4 button-neon-glow scroll-to-contact-form-btn">
+                        Start Journey
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="investment-immigration-details" class="section-padding bg-black-velvet scroll-animate">
+            <div class="container mx-auto px-4">
+                <h2 class="section-heading neon-glow-gold">Secure Your Future: Investment Immigration</h2>
+                <p class="section-subheading md:max-w-3xl">
+                    At Premio Decor, we combine real estate investment with smart immigration planning to help you gain residency or citizenship through fully legal and reputable programs.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-8 md:gap-10 mb-12 lg:mb-16">
+                    <div class="program-card">
+                        <h3 class="program-title"><span class="text-3xl mr-3 leading-none">🇦🇪</span> Dubai Golden Visa Program</h3>
+                        <ul class="program-features">
+                            <li>Minimum <strong>AED 2 million</strong> property investment.</li>
+                            <li>10-year renewable residency visa for you and your family.</li>
+                            <li>Benefit from zero income tax and no capital gains tax.</li>
+                            <li>Access to world-class education, lifestyle, and healthcare facilities.</li>
+                        </ul>
+                    </div>
+                    <div class="program-card">
+                         <h3 class="program-title"><span class="text-3xl mr-3 leading-none">🇹🇷</span> Turkish Citizenship by Investment</h3>
+                         <ul class="program-features">
+                            <li>Property purchase of <strong>USD 400,000</strong> or more.</li>
+                            <li>Citizenship typically granted in as little as 3-6 months.</li>
+                            <li>No minimum residency period required.</li>
+                            <li>Full access to Turkish education, healthcare, and banking systems.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="support-services-container mt-10 pt-10 border-t border-gold-main border-opacity-20">
+                    <h3 class="text-2xl md:text-3xl font-casino text-gold-main text-center mb-8 md:mb-10">Our Comprehensive Support</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 max-w-5xl mx-auto">
+                        <div class="support-feature-card">
+                            <i class="fas fa-search-dollar support-feature-icon"></i>
+                            <p class="support-feature-text">Property search & acquisition aligned with program requirements.</p>
+                        </div>
+                        <div class="support-feature-card">
+                            <i class="fas fa-gavel support-feature-icon"></i>
+                            <p class="support-feature-text">Expert legal consultation and meticulous document processing.</p>
+                        </div>
+                        <div class="support-feature-card">
+                            <i class="fas fa-globe-asia support-feature-icon"></i>
+                            <p class="support-feature-text">Assistance with translation, notary, and embassy procedures.</p>
+                        </div>
+                        <div class="support-feature-card">
+                            <i class="fas fa-users-cog support-feature-icon"></i>
+                            <p class="support-feature-text">Full support for family applications and dedicated follow-up services.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="text-center mt-12 md:mt-16">
+                    <a href="#contact-us-main" class="btn-vegas hit-me text-lg px-10 py-4 button-neon-glow scroll-to-contact-form-btn">
+                        Inquire Us
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section id="neighborhood-highlights" class="section-padding felt-background scroll-animate">
+            <div class="container mx-auto px-4">
+                <h2 class="section-heading neon-glow-gold">Karachi's Prime Locations</h2>
+                <p class="section-subheading">Explore the most sought-after addresses where luxury meets lifestyle.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                    <div class="neighborhood-card">
+                        <img src="4.png" alt="Defence Housing Authority (DHA)" class="h-64 sm:h-72 md:h-80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/121212/B8860B?text=Neighborhood';">
+                        <div class="neighborhood-card-overlay">
+                            <h3 class="neighborhood-name text-xl sm:text-2xl">Defence (DHA)</h3>
+                            <p class="neighborhood-description text-xs sm:text-sm">Sprawling avenues, modern marvels, and a vibrant community spirit. The gold standard of Karachi living.</p>
+                            <button class="btn-vegas hit-me explore-btn explore-neighborhood-btn" data-area="dha">Explore DHA Listings</button>
+                        </div>
+                    </div>
+                    <div class="neighborhood-card">
+                        <img src="5.png" alt="Clifton" class="h-64 sm:h-72 md:h-80" onerror="this.onerror=null;this.src='https://placehold.co/600x400/121212/B8860B?text=Neighborhood';">
+                        <div class="neighborhood-card-overlay">
+                            <h3 class="neighborhood-name text-xl sm:text-2xl">Clifton</h3>
+                            <p class="neighborhood-description text-xs sm:text-sm">Iconic sea views, cosmopolitan lifestyle, and prestigious addresses. Where Karachi's elite live and work.</p>
+                            <button class="btn-vegas hit-me explore-btn explore-neighborhood-btn" data-area="clifton">Explore Clifton Listings</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="client-testimonials-new" class="section-padding bg-black-velvet scroll-animate">
+            <div class="container mx-auto px-4">
+                <h2 class="section-heading neon-glow-gold">From Our Valued Clients</h2>
+                <p class="section-subheading">Hear the success stories from our satisfied clients.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                    <div class="testimonial-card-new">
+                        <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                        <img src="5.png" alt="Client A.S." class="client-image" onerror="this.onerror=null;this.src='https://placehold.co/80x80/B8860B/121212?text=Client';">
+                        <p class="client-quote">"Premio Decor delivered excellence! Found my dream villa in Defence with their expert guidance. Truly VIP service from start to finish."</p>
+                        <h4 class="client-name text-base md:text-lg">- Ahmed S.</h4>
+                        <p class="client-location">Defence Phase 8 Homeowner</p>
+                    </div>
+                    <div class="testimonial-card-new">
+                        <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                        <img src="6.png" alt="Client F.K." class="client-image" onerror="this.onerror=null;this.src='https://placehold.co/80x80/B8860B/121212?text=Client';">
+                        <p class="client-quote">"As an overseas investor, trust is paramount. Premio Decor handled my property investment in Clifton flawlessly. Exceeded expectations!"</p>
+                        <h4 class="client-name text-base md:text-lg">- Fatima K.</h4>
+                        <p class="client-location">International Investor</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="our-team-new" class="section-padding felt-background scroll-animate"> <div class="container mx-auto px-4">
+                <h2 class="section-heading neon-glow-gold">Meet Our Expert Team</h2>
+                <p class="section-subheading">The dedicated professionals making your property and construction dreams a reality.</p>
+                <div class="max-w-3xl mx-auto bg-black-velvet bg-opacity-70 p-6 sm:p-8 rounded-xl shadow-2xl border border-gold-main mb-12">
+                    <h3 class="font-casino text-xl sm:text-2xl text-gold-accent mb-3 text-center">Our Story of Excellence</h3>
+                    <p class="text-center text-sm sm:text-base leading-relaxed opacity-90">Founded on the principle of "Quality, Integrity, and Innovation," Premio Decor has been crafting exceptional spaces and facilitating prime real estate transactions in Karachi since 2005. We specialize in the Defence and Clifton markets, offering a curated portfolio and construction services that represent the pinnacle of luxury and design. Our commitment is to discretion, expertise, and delivering outstanding results for our esteemed clientele.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                    <div class="agent-showcase-card">
+                        <img src="7.png" alt="Junaid Saleem" class="agent-photo" onerror="this.onerror=null;this.src='https://placehold.co/120x120/B8860B/121212?text=Agent';">
+                        <h3 class="agent-name text-lg md:text-xl">Junaid Saleem</h3>
+                        <p class="agent-title">Lead Realtor & Negotiator</p>
+                        <p class="agent-stats">15+ Years Experience</p>
+                        <button class="btn-vegas all-in contact-btn contact-agent-main-btn" data-agent="Junaid Saleem">Contact Junaid</button>
+                    </div>
+                    <div class="agent-showcase-card">
+                        <img src="8.png" alt="SARAH IDREES" class="agent-photo" onerror="this.onerror=null;this.src='https://placehold.co/120x120/B8860B/121212?text=Agent';">
+                        <h3 class="agent-name text-lg md:text-xl">SARAH IDREES</h3>
+                        <p class="agent-title">Luxury Property Specialist</p>
+                        <p class="agent-stats">Clifton & Emaar Expert</p>
+                        <button class="btn-vegas all-in contact-btn contact-agent-main-btn" data-agent="SARAH IDREES">Contact SARAH</button>
+                    </div>
+                    <div class="agent-showcase-card">
+                        <img src="9.png" alt="Syed Brothers" class="agent-photo" onerror="this.onerror=null;this.src='https://placehold.co/120x120/B8860B/121212?text=Agent';">
+                        <h3 class="agent-name text-lg md:text-xl">Syed Brothers</h3>
+                        <p class="agent-title">Construction & Investment Lead</p>
+                        <p class="agent-stats">Project Management Expert</p>
+                        <button class="btn-vegas all-in contact-btn contact-agent-main-btn" data-agent="Syed Brothers">Contact Syed </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="all-properties" class="section-padding bg-black-velvet scroll-animate">
+            <div class="container mx-auto px-4">
+                <h2 class="section-heading neon-glow-gold">Explore All Properties</h2>
+                <p class="section-subheading">Discover a wide range of properties available for sale and rent.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                    <div class="playing-card">
+                        <div class="card-inner"> <div class="card-face">
+                                <img src="11.png" alt="Modern Apartment" class="card-hero-image" onerror="this.onerror=null;this.src='https://placehold.co/600x400/121212/B8860B?text=Property+Image';">
+                                <div class="status-badge for-sale">For Sale</div>
+                                <div class="card-content-area">
+                                    <h3 class="card-title">Chic Urban Flat</h3>
+                                    <p class="card-location">Gulshan-e-Iqbal, Karachi</p>
+                                </div>
+                                <div class="chip-stack-price" title="$1.2M">
+                                    <div class="price-text">$1.2M</div>
+                                    <div class="chip gold"></div><div class="chip red"></div>
+                                </div>
+                                <button class="btn-vegas hit-me card-cta-button view-property-details-btn" data-propertyid="allprop1">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="playing-card">
+                        <div class="card-inner"> <div class="card-face">
+                                <img src="12.png" alt="Family Home" class="card-hero-image" onerror="this.onerror=null;this.src='https://placehold.co/600x400/121212/B8860B?text=Property+Image';">
+                                <div class="status-badge for-rent">For Rent</div>
+                                <div class="card-content-area">
+                                    <h3 class="card-title">Spacious Family Home</h3>
+                                    <p class="card-location">North Nazimabad, Karachi</p>
+                                </div>
+                                <div class="chip-stack-price" title="$800/mo">
+                                    <div class="price-text">$800/mo</div>
+                                    <div class="chip blue"></div><div class="chip red"></div>
+                                </div>
+                                <button class="btn-vegas hit-me card-cta-button view-property-details-btn" data-propertyid="allprop2">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="playing-card">
+                        <div class="card-inner"> <div class="card-face">
+                                <img src="13.png" alt="Luxury Villa" class="card-hero-image" onerror="this.onerror=null;this.src='https://placehold.co/600x400/121212/B8860B?text=Property+Image';">
+                                <div class="status-badge for-sale">For Sale</div>
+                                <div class="card-content-area">
+                                    <h3 class="card-title">Seafront Luxury Villa</h3>
+                                    <p class="card-location">Sea View, Karachi</p>
+                                </div>
+                                <div class="chip-stack-price" title="$4.5M">
+                                    <div class="price-text">$4.5M</div>
+                                    <div class="chip gold"></div><div class="chip gold"></div><div class="chip red"></div>
+                                </div>
+                                <button class="btn-vegas hit-me card-cta-button view-property-details-btn" data-propertyid="allprop3">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="playing-card">
+                        <div class="card-inner"> <div class="card-face">
+                                <img src="14.png" alt="Commercial Space" class="card-hero-image" onerror="this.onerror=null;this.src='https://placehold.co/600x400/121212/B8860B?text=Property+Image';">
+                                <div class="status-badge for-rent">For Rent</div>
+                                <div class="card-content-area">
+                                    <h3 class="card-title">Prime Commercial Space</h3>
+                                    <p class="card-location">Tariq Road, Karachi</p>
+                                </div>
+                                <div class="chip-stack-price" title="$2500/mo">
+                                    <div class="price-text">$2500/mo</div>
+                                    <div class="chip blue"></div><div class="chip blue"></div><div class="chip gold"></div>
+                                </div>
+                                <button class="btn-vegas hit-me card-cta-button view-property-details-btn" data-propertyid="allprop4">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="playing-card">
+                        <div class="card-inner"> <div class="card-face">
+                                <img src="15.png" alt="Cozy Apartment" class="card-hero-image" onerror="this.onerror=null;this.src='https://placehold.co/600x400/121212/B8860B?text=Property+Image';">
+                                <div class="status-badge for-sale">For Sale</div>
+                                <div class="card-content-area">
+                                    <h3 class="card-title">Cozy Downtown Apartment</h3>
+                                    <p class="card-location">Saddar, Karachi</p>
+                                </div>
+                                <div class="chip-stack-price" title="$950K">
+                                    <div class="price-text">$950K</div>
+                                    <div class="chip gold"></div><div class="chip red"></div>
+                                </div>
+                                <button class="btn-vegas hit-me card-cta-button view-property-details-btn" data-propertyid="allprop5">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="playing-card">
+                        <div class="card-inner"> <div class="card-face">
+                                <img src="16.png" alt="Furnished Studio" class="card-hero-image" onerror="this.onerror=null;this.src='https://placehold.co/600x400/121212/B8860B?text=Property+Image';">
+                                <div class="status-badge for-rent">For Rent</div>
+                                <div class="card-content-area">
+                                    <h3 class="card-title">Furnished Studio Unit</h3>
+                                    <p class="card-location">Bahadurabad, Karachi</p>
+                                </div>
+                                <div class="chip-stack-price" title="$500/mo">
+                                    <div class="price-text">$500/mo</div>
+                                    <div class="chip blue"></div>
+                                </div>
+                                <button class="btn-vegas hit-me card-cta-button view-property-details-btn" data-propertyid="allprop6">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact-us-main" class="section-padding felt-background scroll-animate">
+            <div class="container mx-auto px-4">
+                <h2 class="section-heading neon-glow-gold">Connect With Our Team</h2>
+                <p class="section-subheading">Our team is ready to assist you with your real estate and construction ventures.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start max-w-5xl mx-auto">
+                    <div class="contact-form-container">
+                        <h3 class="font-casino text-xl sm:text-2xl text-gold-main mb-6">Send Your Inquiry</h3>
+                        <form id="mainPageContactForm" class="space-y-5">
+                            <div>
+                                <label for="main-contact-name" class="form-label">Your Name</label>
+                                <input type="text" id="main-contact-name" name="name" class="form-input" placeholder="e.g., John Doe" required>
+                            </div>
+                            <div>
+                                <label for="main-contact-email" class="form-label">Your Email</label>
+                                <input type="email" id="main-contact-email" name="email" class="form-input" placeholder="your.email@example.com" required>
+                            </div>
+                            <div>
+                                <label for="main-contact-phone" class="form-label">Your Phone (Optional)</label>
+                                <input type="tel" id="main-contact-phone" name="phone" class="form-input" placeholder="+92 XXX XXXXXXX">
+                            </div>
+                            <div>
+                                <label for="main-contact-inquiry" class="form-label">Nature of Your Inquiry</label>
+                                <select id="main-contact-inquiry" name="inquiry_type" class="form-select">
+                                    <option value="">Select Inquiry Type...</option>
+                                    <option value="buy">Buying a Property</option>
+                                    <option value="sell">Selling a Property</option>
+                                    <option value="rent">Renting a Property</option>
+                                    <option value="construct">Construction Project</option>
+                                    <option value="decor">Interior Decor / Renovation</option>
+                                    <option value="invest">Investment Opportunities</option>
+                                    <option value="global_invest">Global Investment (General)</option>
+                                    <option value="investment_immigration">Investment Immigration (Dubai/Turkey)</option>
+                                    <option value="general">General Question</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="main-contact-message" class="form-label">Your Message</label>
+                                <textarea id="main-contact-message" name="message" rows="4" class="form-input" placeholder="Tell us about your project or property needs..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn-vegas double-down w-full button-neon-glow">Submit Inquiry</button>
+                        </form>
+                    </div>
+                    <div class="contact-details-container space-y-6">
+                        <div>
+                            <h3 class="font-casino text-xl sm:text-2xl text-gold-main mb-4">Direct Contact Information</h3>
+                            <p><i class="fas fa-map-marker-alt fa-fw"></i><span>CLIFTON CENTRE, NEAR SCHON CIRCLE, CLIFTON BLOCK-5, KARACHI.</span></p>
+                            <p><a href="tel:+923060001649"><i class="fas fa-phone-alt fa-fw"></i>+92 306 0001649</a></p>
+                            <p><a href="tel:+923293070214"><i class="fas fa-phone-alt fa-fw"></i>+92 329 3070214</a></p>
+                            <p><a href="tel:+923308532545"><i class="fas fa-phone-alt fa-fw"></i>+92 330 8532545</a></p>
+                            <p><a href="https://wa.me/923060001649" target="_blank"><i class="fab fa-whatsapp fa-fw"></i>+92 306 0001649 (WhatsApp)</a></p>
+                            <p><a href="mailto:Support@premiodecor.com.pk"><i class="fas fa-envelope fa-fw"></i>Support@premiodecor.com.pk</a></p>
+                        </div>
+                        <div>
+                            <h3 class="font-casino text-xl sm:text-2xl text-gold-main mb-3">Our Office Hours</h3>
+                            <p><i class="fas fa-clock fa-fw"></i>Monday - Saturday: 10:00 AM - 7:00 PM</p>
+                            <p><i class="fas fa-door-closed fa-fw"></i>Sunday: By Appointment</p>
+                        </div>
+                        <div class="map-embed-container mt-4">
+                             <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.0000000000005!2d67.03000000000001!3d24.86000000000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDUxJzM2LjAiTiA2N8KwMDEnNDguMCJF!5e0!3m2!1sen!2s!4v1620000000000!5m2!1sen!2s" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Office Location Map"></iframe>
+                        </div>
+                         <a href="tel:+923060001649" class="btn-vegas hit-me w-full text-center block mt-4"><i class="fas fa-phone-volume mr-2"></i>Call Us Directly!</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="full-listings-placeholder" class="section-padding hidden-section felt-background scroll-animate">
+            <div class="container mx-auto px-4">
+                <h2 class="section-heading neon-glow-gold">All Properties</h2>
+                <p class="section-subheading">Browse our comprehensive collection of luxury properties available.</p>
+                <p class="text-center">Explore our diverse portfolio of properties. Contact us for specific requirements or to arrange a viewing.</p>
+            </div>
+        </section>
+        <section id="vip-lounge-access" class="section-padding hidden-section bg-black-velvet scroll-animate">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="section-heading neon-glow-gold">Client Portal Access</h2>
+                <p class="section-subheading">Access your exclusive member benefits and project updates.</p>
+                <div class="max-w-md mx-auto bg-black-velvet bg-opacity-80 p-6 sm:p-8 rounded-xl shadow-2xl border-2 border-gold-main">
+                    <form id="vipLoungeLoginForm" class="space-y-5 sm:space-y-6">
+                        <input type="text" name="vip_lounge_user" placeholder="Access Code / Username" class="form-input" required>
+                        <input type="password" name="vip_lounge_pass" placeholder="Password" class="form-input" required>
+                        <button type="submit" class="btn-vegas hit-me w-full button-neon-glow">Access Portal</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-lounge scroll-animate">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="font-casino text-xl sm:text-2xl md:text-3xl text-gold-accent mb-4 sm:mb-6 footer-heading">Premio Decor Hub</h3>
+            <div class="divider-chain"></div>
+            <div class="mb-6 sm:mb-8 flex justify-center space-x-4 sm:space-x-5">
+                <a href="#" class="social-token" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-token" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-token" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-token" aria-label="Star Link"><i class="fas fa-star"></i></a>
+            </div>
+
+            <div class="max-w-md mx-auto mb-6 sm:mb-8">
+                <p class="text-xs sm:text-sm mb-2 sm:mb-3 text-gold-main font-casino vip-form-title">Subscribe for Updates & Exclusive Offers:</p>
+                <form id="vipSubscriptionForm" class="vip-form flex flex-col sm:flex-row gap-2">
+                    <input type="email" name="vip_email" placeholder="Enter Your Email" class="flex-grow p-2 text-xs sm:text-sm form-input" required>
+                    <button type="submit" class="p-2 text-xs sm:text-sm rounded btn-vegas all-in">Subscribe</button>
+                </form>
+            </div>
+
+            <div class="mb-4 sm:mb-6 footer-links space-x-2 sm:space-x-4 text-xs">
+                <a href="#hero-section-v2">Home</a><span class="hidden sm:inline">|</span>
+                <a href="#featured-properties-new">Properties</a><span class="hidden sm:inline">|</span>
+                <a href="#our-mission">Mission</a><span class="hidden sm:inline">|</span>
+                <a href="#why-choose-us">Why Us</a><span class="hidden sm:inline">|</span>
+                <a href="#our-services-new">Services</a><span class="hidden sm:inline">|</span>
+                <a href="#kroyale-advantage">Advantage</a><span class="hidden sm:inline">|</span>
+                <a href="#market-insights">Insights</a><span class="hidden sm:inline">|</span>
+                <a href="#global-investment">Global</a><span class="hidden sm:inline">|</span>
+                <a href="#investment-immigration-details">Invest & Reside</a><span class="hidden sm:inline">|</span>
+                <a href="#our-team-new" class="hidden sm:inline">About Us</a><span class="hidden sm:inline">|</span>
+                <a href="#contact-us-main">Contact Us</a><br class="sm:hidden"> <a href="#privacy-policy-page" class="privacy-terms-link">Privacy Policy</a><span>|</span>
+                <a href="#terms-service-page" class="privacy-terms-link">Terms of Service</a>
+            </div>
+
+            <div class="divider-chain"></div>
+            <p class="text-xs text-gray-500 mt-4 sm:mt-6 copyright-text">
+                © <span id="currentYear"></span> Premio Decor.All Rights Reserved.
+            </p>
+            <p class="text-xs text-gray-600 design-credit-text">Designed with www.gmitweb.com</p>
+        </div>
+    </footer>
+
+    <div id="custom-modal-overlay" class="fixed inset-0 bg-black bg-opacity-80 z-[2000] hidden items-center justify-center p-4">
+        <div id="custom-modal-content" class="bg-black-velvet p-6 sm:p-8 rounded-lg shadow-2xl border-2 border-gold-main w-11/12 max-w-2xl transform scale-95 opacity-0">
+            <div class="flex justify-between items-center mb-4">
+                <h4 id="custom-modal-title" class="text-xl md:text-2xl font-casino text-gold-accent neon-glow-gold">Notification</h4>
+                <button id="custom-modal-close-btn" class="text-gold-accent hover:text-gold-neon text-3xl leading-none -mt-1" aria-label="Close modal">×</button>
+            </div>
+            <div id="custom-modal-body" class="text-text-light opacity-90 text-sm sm:text-base mb-6">
+            </div>
+            <div class="text-right mt-2">
+                 <button id="custom-modal-ok-btn" class="btn-vegas hit-me text-sm py-2 px-6">Close</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        const propertyDetailsData = {
+            featured1: {
+                title: "The Sovereign Estate",
+                location: "Defence Phase 6, Karachi",
+                price: "$3.2M",
+                image: "1.png",
+                status: "For Sale",
+                description: "An architectural marvel offering unparalleled luxury and comfort. This expansive estate features state-of-the-art amenities, sprawling gardens, and breathtaking views, perfect for those who demand the very best in modern living. Every detail has been meticulously crafted for an extraordinary lifestyle.",
+                features: [
+                    { icon: "fas fa-bed", text: "5 Bedrooms" },
+                    { icon: "fas fa-bath", text: "6 Bathrooms" },
+                    { icon: "fas fa-ruler-combined", text: "7500 sq ft" },
+                    { icon: "fas fa-swimming-pool", text: "Private Pool" },
+                    { icon: "fas fa-film", text: "Home Cinema" },
+                    { icon: "fas fa-car", text: "3 Car Garage" }
+                ]
+            },
+            featured2: {
+                title: "Velvet Sky Lounge",
+                location: "Clifton Block 4, Karachi",
+                price: "$2.1M",
+                image: "2.png",
+                status: "For Sale",
+                description: "A stunning penthouse offering panoramic city and sea views from its expansive rooftop terrace. Modern design, high-end finishes, and smart home integration make this the ultimate urban retreat for sophisticated living and entertaining.",
+                features: [
+                    { icon: "fas fa-bed", text: "3 Bedrooms" },
+                    { icon: "fas fa-bath", text: "4 Bathrooms" },
+                    { icon: "fas fa-ruler-combined", text: "4200 sq ft" },
+                    { icon: "fas fa-building", text: "Rooftop Terrace" },
+                    { icon: "fas fa-dumbbell", text: "Gym Access" },
+                    { icon: "fas fa-concierge-bell", text: "Concierge Service"}
+                ]
+            },
+            featured3: {
+                title: "The Golden Key Villa",
+                location: "Off-Market, Prime Location",
+                price: "P.O.A",
+                image: "3.png",
+                status: "For Sale",
+                description: "An exclusive, off-market villa representing the pinnacle of luxury and privacy. This property boasts bespoke design, unparalleled craftsmanship, and a highly sought-after location. Full details available upon serious inquiry.",
+                features: [
+                    { icon: "fas fa-bed", text: "6+ Bedrooms" },
+                    { icon: "fas fa-bath", text: "Multiple Ensuites" },
+                    { icon: "fas fa-shield-alt", text: "High Security" },
+                    { icon: "fas fa-tree", text: "Landscaped Grounds" },
+                    { icon: "fas fa-star", text: "Ultra-Luxury Finishes" }
+                ]
+            },
+            allprop1: {
+                title: "Chic Urban Flat",
+                location: "Gulshan-e-Iqbal, Karachi",
+                price: "$1.2M",
+                image: "11.png",
+                status: "For Sale",
+                description: "A stylish and modern flat in the heart of Gulshan, perfect for urban professionals or small families. Features contemporary design, ample natural light, and access to community amenities.",
+                features: [ { icon: "fas fa-bed", text: "2 Bedrooms" }, { icon: "fas fa-bath", text: "2 Bathrooms" }, { icon: "fas fa-ruler-combined", text: "1500 sq ft" }, { icon: "fas fa-parking", text: "Reserved Parking" }]
+            },
+            allprop2: {
+                title: "Spacious Family Home",
+                location: "North Nazimabad, Karachi",
+                price: "$800/mo",
+                image: "12.png",
+                status: "For Rent",
+                description: "A large and comfortable family home in a peaceful residential area. Offers generous living spaces, a well-maintained garden, and proximity to schools and parks.",
+                features: [ { icon: "fas fa-bed", text: "4 Bedrooms" }, { icon: "fas fa-bath", text: "3 Bathrooms" }, { icon: "fas fa-tree", text: "Garden" }, { icon: "fas fa-child", text: "Family Friendly" }]
+            },
+            allprop3: {
+                title: "Seafront Luxury Villa",
+                location: "Sea View, Karachi",
+                price: "$4.5M",
+                image: "13.png",
+                status: "For Sale",
+                description: "Experience breathtaking ocean views from this exquisite villa. Boasting modern architecture, luxurious interiors, and direct access to the sea, this property is a true coastal gem.",
+                features: [ { icon: "fas fa-water", text: "Direct Sea Access" }, { icon: "fas fa-bed", text: "5 Bedrooms" }, { icon: "fas fa-bath", text: "5 Bathrooms" }, { icon: "fas fa-infinity", text: "Infinity Pool" }]
+            },
+            allprop4: {
+                title: "Prime Commercial Space",
+                location: "Tariq Road, Karachi",
+                price: "$2500/mo",
+                image: "14.png",
+                status: "For Rent",
+                description: "A strategically located commercial space in a high-traffic area, ideal for retail or office use. Offers excellent visibility and accessibility for your business.",
+                features: [ { icon: "fas fa-store", text: "High Footfall" }, { icon: "fas fa-ruler-combined", text: "2000 sq ft" }, { icon: "fas fa-road", text: "Main Road Facing" }]
+            },
+            allprop5: {
+                title: "Cozy Downtown Apartment",
+                location: "Saddar, Karachi",
+                price: "$950K",
+                image: "15.png",
+                status: "For Sale",
+                description: "A charming and well-maintained apartment in the bustling downtown area. Perfect for those seeking convenience and a vibrant city lifestyle.",
+                features: [ { icon: "fas fa-bed", text: "1 Bedroom" }, { icon: "fas fa-bath", text: "1 Bathroom" }, { icon: "fas fa-city", text: "Central Location" }]
+            },
+            allprop6: {
+                title: "Furnished Studio Unit",
+                location: "Bahadurabad, Karachi",
+                price: "$500/mo",
+                image: "16.png",
+                status: "For Rent",
+                description: "A compact and fully furnished studio apartment, ideal for singles or young professionals. Located in a popular area with easy access to amenities.",
+                features: [ { icon: "fas fa-couch", text: "Fully Furnished" }, { icon: "fas fa-wifi", text: "Wi-Fi Included" }, { icon: "fas fa-bolt", text: "Utilities Managed" }]
+            }
+        };
+
+
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        const headerV2 = document.getElementById('main-header-v2');
+        window.addEventListener('scroll', () => {
+            if (headerV2) {
+                headerV2.classList.toggle('header-scrolled', window.pageYOffset > 30);
+            }
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileNavOverlay = document.getElementById('mobile-nav-overlay');
+        if (mobileMenuBtn && mobileNavOverlay) {
+            const closeMobileMenuBtn = mobileNavOverlay.querySelector('.close-mobile-menu-btn');
+            const mobileNavLinks = mobileNavOverlay.querySelectorAll('.mobile-nav-link');
+            function toggleMobileMenu() {
+                const isOpen = mobileNavOverlay.classList.toggle('open');
+                mobileNavOverlay.classList.toggle('opacity-0', !isOpen);
+                mobileNavOverlay.classList.toggle('visibility-hidden', !isOpen);
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+            }
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            if(closeMobileMenuBtn) closeMobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            mobileNavLinks.forEach(link => link.addEventListener('click', () => {
+                if (mobileNavOverlay.classList.contains('open')) toggleMobileMenu();
+            }));
+        }
+
+        const customModalOverlay = document.getElementById('custom-modal-overlay');
+        const customModalContent = document.getElementById('custom-modal-content');
+        const customModalTitle = document.getElementById('custom-modal-title');
+        const customModalBody = document.getElementById('custom-modal-body');
+        const customModalCloseBtn = document.getElementById('custom-modal-close-btn');
+        const customModalOkBtn = document.getElementById('custom-modal-ok-btn');
+
+        function showCustomModal(title, htmlContent) {
+            customModalTitle.textContent = title;
+            customModalBody.innerHTML = htmlContent;
+            customModalOverlay.classList.remove('hidden');
+            customModalOverlay.classList.add('flex');
+            requestAnimationFrame(() => {
+                customModalContent.classList.remove('scale-95', 'opacity-0');
+                customModalContent.style.transform = 'scale(1) translateY(0)';
+            });
+            document.body.style.overflow = 'hidden';
+        }
+
+        function hideCustomModal() {
+            customModalContent.classList.add('scale-95', 'opacity-0');
+            customModalContent.style.transform = 'scale(0.95) translateY(-20px)';
+            setTimeout(() => {
+                customModalOverlay.classList.add('hidden');
+                customModalOverlay.classList.remove('flex');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        if(customModalCloseBtn) customModalCloseBtn.addEventListener('click', hideCustomModal);
+        if(customModalOkBtn) customModalOkBtn.addEventListener('click', hideCustomModal);
+        if(customModalOverlay) customModalOverlay.addEventListener('click', (event) => {
+            if (event.target === customModalOverlay) hideCustomModal();
+        });
+
+        const allNavLinks = document.querySelectorAll('#desktop-nav a.nav-link, #mobile-nav-overlay a.mobile-nav-link, .footer-links a, .scroll-to-contact-form-btn, .global-investment-card .btn-vegas');
+        const mainHeader = document.getElementById('main-header-v2');
+
+        function updateActiveNavLink(targetId) {
+            allNavLinks.forEach(link => {
+                link.classList.remove('active');
+                let isParentOfActiveSublink = false;
+                const parentDropdownButton = link.closest('.desktop-nav-dropdown')?.querySelector('.properties-nav-link');
+                if (parentDropdownButton && parentDropdownButton === link) {
+                     isParentOfActiveSublink = Array.from(parentDropdownButton.nextElementSibling.querySelectorAll('a.nav-sublink')).some(sub => sub.getAttribute('href') === `#${targetId}`);
+                }
+
+                if (link.getAttribute('href') === `#${targetId}` || isParentOfActiveSublink) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+
+        function showMainSection(targetId) {
+            document.querySelectorAll('main > section, section#hero-section-v2').forEach(sec => {
+                if (['full-listings-placeholder', 'vip-lounge-access'].includes(sec.id) && sec.id !== targetId) {
+                    if (sec.id === 'full-listings-placeholder' && targetId !== 'full-listings-placeholder') {
+                         sec.classList.add('hidden-section');
+                    } else if (sec.id === 'vip-lounge-access' && targetId !== 'vip-lounge-access') {
+                         sec.classList.add('hidden-section');
+                    }
+                }
+            });
+            const targetElement = document.getElementById(targetId);
+            if (targetElement) {
+                if (targetElement.classList.contains('hidden-section') && targetId !== 'all-properties') {
+                    targetElement.classList.remove('hidden-section');
+                }
+                const headerOffset = mainHeader ? mainHeader.offsetHeight : 0;
+                const topPos = (targetId === 'hero-section-v2') ? 0 : targetElement.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+
+                window.scrollTo({ top: topPos, behavior: 'smooth' });
+                updateActiveNavLink(targetId);
+            } else {
+                console.warn("Target element for showMainSection not found:", targetId);
+            }
+        }
+
+        allNavLinks.forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href && href.startsWith('#') && href.length > 1) {
+                    const targetId = href.substring(1);
+                    if (document.getElementById(targetId) || ['privacy-policy-page', 'terms-service-page'].includes(targetId)) {
+                         e.preventDefault();
+                    } else return;
+
+                    if (mobileNavOverlay && mobileNavOverlay.classList.contains('open')) toggleMobileMenu();
+
+                    if (['privacy-policy-page', 'terms-service-page'].includes(targetId)) {
+                        showCustomModal("Page Not Available", `The page "${targetId.replace(/-/g, ' ')}" is currently under construction. Please check back later!`);
+                        const currentActive = document.querySelector('#desktop-nav .nav-link.active, #mobile-nav-overlay .mobile-nav-link.active');
+                        if (currentActive) {
+                            updateActiveNavLink(currentActive.getAttribute('href').substring(1));
+                        } else {
+                            updateActiveNavLink('hero-section-v2');
+                        }
+                        return;
+                    }
+                    setTimeout(() => showMainSection(targetId), (mobileNavOverlay && mobileNavOverlay.classList.contains('open')) ? 300 : 0);
+                }
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            ['full-listings-placeholder', 'vip-lounge-access'].forEach(id => {
+                const section = document.getElementById(id);
+                if (section && window.location.hash !== `#${id}`) section.classList.add('hidden-section');
+            });
+
+            const imagesToPlaceholder = document.querySelectorAll('.card-hero-image, .neighborhood-card img, .client-image, .agent-photo, #hero-section-v2');
+            imagesToPlaceholder.forEach(img => {
+                if (img.tagName === 'IMG') {
+                    const altText = img.alt || 'Image';
+                    const placeholderUrl = `https://placehold.co/${img.naturalWidth || 400}x${img.naturalHeight || 300}/121212/B8860B?text=${encodeURIComponent(altText.substring(0,20))}`;
+                    if (!img.src || img.src === window.location.href) {
+                        img.src = placeholderUrl;
+                    }
+                    img.onerror = function() {
+                        this.onerror=null;
+                        this.src=placeholderUrl;
+                    };
+                } else if (img.id === 'hero-section-v2') {
+                    const computedStyle = window.getComputedStyle(img);
+                    const bgImage = computedStyle.backgroundImage;
+                    if (bgImage === 'none' || (bgImage.startsWith('url("') && bgImage.endsWith('")') && bgImage.length < 15) ) { // Basic check
+                         img.style.backgroundImage = `url('https://placehold.co/1920x1080/121212/B8860B?text=Hero+Background')`;
+                    }
+                }
+            });
+            const mapIframe = document.querySelector('#contact-us-main iframe');
+            if (mapIframe && (mapIframe.src === "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.0000000000005!2d67.03000000000001!3d24.86000000000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDUxJzM2LjAiTiA2N8KwMDEnNDguMCJF!5e0!3m2!1sen!2s!4v1620000000000!5m2!1sen!2s" || mapIframe.src === "about:blank" || !mapIframe.src)) {
+                mapIframe.src = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3620.0000000000005!2d67.03000000000001!3d24.86000000000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDUxJzM2LjAiTiA2N8KwMDEnNDguMCJF!5e0!3m2!1sen!2s!4v1620000000000!5m2!1sen!2s"; // Reverted to user's original placeholder
+                mapIframe.title = "Office Location Map";
+            }
+
+
+            const initialTargetId = window.location.hash?.substring(1);
+            if (initialTargetId && document.getElementById(initialTargetId)) {
+                const el = document.getElementById(initialTargetId);
+                if(el.classList.contains('hidden-section')) el.classList.remove('hidden-section');
+                setTimeout(() => showMainSection(initialTargetId), 100);
+            } else {
+                updateActiveNavLink('hero-section-v2');
+            }
+
+            const animatedElements = document.querySelectorAll('.scroll-animate');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        const cards = entry.target.querySelectorAll('.playing-card, .service-detail-card, .reason-card, .advantage-card, .insight-card, .global-investment-card, .program-card, .support-feature-card, .neighborhood-card, .testimonial-card-new, .agent-showcase-card');
+                        cards.forEach((card, index) => {
+                            card.style.animationDelay = `${index * 0.12}s`;
+                        });
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const formId = form.id;
+                let title = "Success!", message = "Thank you! Your details have been submitted.";
+                if (formId === 'vipLoungeLoginForm') { title = "Client Portal Access"; message = "Verifying credentials... Access Granted!"; }
+                else if (formId === 'vipSubscriptionForm') { title = "Subscription Confirmed"; message = "You're on our list! Welcome to Premio Decor updates."; }
+                else if (formId === 'mainPageContactForm') { title = "Inquiry Sent"; message = "Your inquiry has been received. Our team will contact you shortly."; }
+                showCustomModal(title, message);
+                form.reset();
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (e.target.matches('.view-property-details-btn')) {
+                e.preventDefault();
+                const propertyId = e.target.dataset.propertyid;
+                const details = propertyDetailsData[propertyId];
+
+                if (details) {
+                    let featuresHTML = '';
+                    if (details.features && details.features.length > 0) {
+                        featuresHTML = '<h4 class="text-md font-semibold text-gold-main mt-4 mb-2">Key Features:</h4><ul class="modal-property-features">';
+                        details.features.forEach(feature => {
+                            featuresHTML += `<li><i class="${feature.icon} fa-fw"></i> ${feature.text}</li>`;
+                        });
+                        featuresHTML += '</ul>';
+                    }
+                    const placeholderImage = `https://placehold.co/600x300/121212/B8860B?text=${encodeURIComponent(details.title)}`;
+                    const propertyHTML = `
+                        <img src="${details.image}" alt="${details.title}" class="modal-property-image" onerror="this.onerror=null;this.src='${placeholderImage}';">
+                        <p class="text-sm text-gold-main mb-1">${details.location}</p>
+                        <p class="text-xl font-bold text-gold-accent mb-3">${details.price}</p>
+                        <p class="text-sm text-text-light opacity-85 mb-4 leading-relaxed">${details.description}</p>
+                        ${featuresHTML}
+                    `;
+                    showCustomModal(details.title, propertyHTML);
+                } else {
+                    showCustomModal("Details Not Found", "Sorry, details for this property are not available at the moment.");
+                }
+            }
+            else if (e.target.matches('.inquire-property-btn')) {
+                e.preventDefault();
+                const propertyId = e.target.dataset.propertyid;
+                const propertyTitle = propertyDetailsData[propertyId] ? propertyDetailsData[propertyId].title : propertyId;
+                showCustomModal("Property Inquiry", `You are inquiring about: <strong>${propertyTitle}</strong>. Please fill out the contact form below, and we'll be in touch!`);
+                setTimeout(() => {
+                    showMainSection('contact-us-main');
+                    const inquirySelect = document.getElementById('main-contact-inquiry');
+                    const messageTextarea = document.getElementById('main-contact-message');
+                    if (inquirySelect) inquirySelect.value = 'buy';
+                    if (messageTextarea) messageTextarea.value = `I am interested in the property: ${propertyTitle}.\n\n`;
+
+                }, 400);
+            }
+            else if (e.target.matches('.explore-neighborhood-btn')) {
+                e.preventDefault();
+                const area = e.target.dataset.area;
+                showCustomModal("Explore Listings", `Redirecting you to explore listings in <strong>${area.toUpperCase()}</strong>...`);
+                setTimeout(() => showMainSection('all-properties'), 400);
+            }
+            else if (e.target.matches('.contact-agent-main-btn')) {
+                e.preventDefault();
+                const agentName = e.target.dataset.agent;
+                showCustomModal("Contact Team Member", `Connecting you with <strong>${agentName}</strong>. Please use the contact form below or our direct contact details.`);
+                setTimeout(() => {
+                    showMainSection('contact-us-main');
+                     const messageTextarea = document.getElementById('main-contact-message');
+                     if(messageTextarea) messageTextarea.value = `I would like to speak with ${agentName} regarding my property needs.\n\n`;
+                }, 400);
+            }
+        });
+    </script>
+</body>
+</html>
